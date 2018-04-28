@@ -33,4 +33,35 @@
 ## Software setup
 TODO.
 
-Basically, install Raspbian, download hzeller's library, compile it, compile sled with `make PLATFORM=RPI_HUB75`, have fun.
+1) Install Linux-based distribution of choice.
+    * Recommended distributions are Raspbian Lite, Arch Linux ARM and Alpine Linux.
+    * Add `iomem=relaxed isolcpus=3` to `cmdline.txt`
+2) Install a compiler, make and headers.
+    * Raspbian: Install `build-essential`
+    * Arch: Install `base-devel`
+    * Alpine: Install `build-base`
+2) Create a source directory and clone `https://github.com/hzeller/rpi-rgb-led-matrix`, compiling like this:
+    * `cd` into `rpi-rgb-led-matrix`
+    * Edit `lib/Makefile`, find the `#DEFINES+=-DFIXED_FRAME_MICROSECONDS=` line, uncomment and change it to `5600`
+    * run `HARDWARE_DESC=adafruit-hat-pwm make -j4`
+3) Clone `https://github.com/vifino/sled` in the same source folder, compiling like this:
+    * `cd` into `sled`, run `make PLATFORM=RPI_HUB75 -j4`
+4) Create a script like this in `/usr/local/bin/start-sled` (for a RPI 2 and Alpine, might need to be tweaked to your needs):
+```bash
+#!/bin/sh
+cd /usr/local/src/sled
+
+git pull && CFLAGS="-O3 -march=native -mfloat-abi=hard -mfpu=neon-vfpv4" make PLATFORM=RPI_HUB75 -j3
+
+exec ./sled -o "rpi_hub75:--led-pwm-lsb-nanoseconds=100"
+```
+5) Mark it executable.
+6) Make it autostart, via your init system, like `systemd` or `openrc`, or `supervisord`. Below is a sample `supervisord` config.
+```ini
+[program:sled]
+command=/usr/local/bin/start-sled
+directory=/usr/local/src/sled
+autostart=true
+autorestart=true
+stdout_logfile=/dev/null
+```
