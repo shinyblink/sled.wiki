@@ -83,7 +83,7 @@ make
 ```
 
 # Run it all
-Now you can use the following comand while in the sled folder to run vifino's 128x128 matrix powered by two iCEbreakers:
+Now you can use the following comand while in the sled folder to run vifino's 256x256 matrix powered by two iCEbreakers:
 
 ```sh
 ./sled -o mpsse_spi:x=0,y=0,h=32,w=1024,linediv=2,linepad=255/x=1024,y=0,h=32,w=1024,linediv=2,linepad=255,index=1 -f smapper:8
