@@ -27,6 +27,7 @@ The guts of this is a 16x16 flexible PCB LED Panel, driven by an ESP32.
 64&times;64 LED cubes in P2 pitch.
 
 [Video from Twitter](https://twitter.com/NickySlicksHaha/status/1159891571296223232)
+<br>
 [More video from Twitter](https://twitter.com/fbz/status/1158870275846369280?s=20)
 
 
