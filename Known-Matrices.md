@@ -22,7 +22,12 @@ The guts of this is a 16x16 flexible PCB LED Panel, driven by an ESP32.
 
 ## LED Cubes
 
-kbob and esden's P2 [LED cubes](https://kbob.github.io/2019/08/23/led-cubes)
+### kbob and esden's [LED cubes](https://kbob.github.io/2019/08/23/led-cubes)
+
+64&times;64 LED cubes in P2 pitch.
+
+[Video from Twitter](https://twitter.com/NickySlicksHaha/status/1159891571296223232)
+
 
 ## Devices
 ### Nintendo 3DS (XL)
