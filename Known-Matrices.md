@@ -20,6 +20,10 @@ The guts of this is a 16x16 flexible PCB LED Panel, driven by an ESP32.
 
 [Tweet with pictures](https://twitter.com/vifino/status/1146919616586944512).
 
+## LED Cubes
+
+kbob and esden's P2 [LED cubes](https://kbob.github.io/2019/08/23/led-cubes)
+
 ## Devices
 ### Nintendo 3DS (XL)
 One of our oldest ports.
